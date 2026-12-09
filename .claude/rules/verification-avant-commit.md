@@ -1,0 +1,70 @@
+# Vérification et revue avant chaque commit
+
+Ces règles s'appliquent à chaque commit et à chaque fin de tâche, sans exception. Elles
+complètent le skill `commit`. Les commandes sont celles de `AGENTS.md` (§ Commandes) ; une ligne
+qui n'y figure pas est sans objet pour ce projet, et on le dit dans le rapport ; une ligne que
+le projet n'a pas encore remplie se demande au propriétaire, elle ne se devine pas.
+
+## Ordre
+
+1. documentation (§ 2) ;
+2. suite complète (§ 1) ;
+3. revue (§ 3) ;
+4. corrections, puis suite complète relancée ;
+5. commit (skill `commit`), sur demande du propriétaire.
+
+## 1. Suite complète, juste avant le commit
+
+Immédiatement avant de proposer ou de faire un commit, et avant de déclarer une tâche terminée,
+lancer et rapporter :
+
+- les tests unitaires ;
+- les tests d'intégration ou end-to-end, dès qu'ils existent ; tant qu'ils n'existent pas, le
+  dire explicitement ;
+- la vérification des types ou l'analyse statique, le lint, la vérification du format ;
+- les fichiers générés : à jour par rapport à leur source ;
+- l'audit des dépendances, quand la tâche en ajoute, en retire ou en monte une ;
+- aucun code déprécié : ni méthode, ni fonction, ni type, ni option de configuration ou de ligne
+  de commande, ni dépendance marqués dépréciés. Lire les avertissements de dépréciation de la
+  compilation, des tests et du gestionnaire de dépendances, et la documentation de la version
+  installée avant d'écrire du code. Une API dépréciée se remplace par celle que sa documentation
+  indique, jamais par une désactivation de la règle qui la signale ;
+- les tests de mutation, si le projet en a, sur la logique que la tâche crée ou modifie : chaque
+  mutant survivant d'un fichier touché est tué par un test, ou écarté avec sa raison dans la
+  synthèse ;
+- ce qui se voit ou s'exécute (écran, commande, point d'entrée d'API) : exercé réellement, pas
+  seulement couvert par les tests. Une interface se vérifie aux largeurs que le projet vise,
+  dans chaque langue, console sans erreur, parcours complet (skill optionnel
+  `verification-interface`).
+
+Ne jamais committer sur la foi d'une exécution antérieure : les fichiers bougent entre la
+dernière vérification et le commit. Un échec bloque le commit ; il est signalé tel quel, avec sa
+sortie. Jamais de test désactivé, supprimé ou isolé pour passer, jamais de seuil abaissé, jamais
+de contournement des hooks (`--no-verify`).
+
+Un test qui échoue : corriger le code s'il révèle une régression ; corriger le test seulement
+s'il est lui-même faux, et dire lequel des deux dans le rapport.
+
+### En parallèle, dès que c'est possible
+
+Ce qui est indépendant est lancé en même temps (tests unitaires, types, lint, format). Ce qui
+consomme tout le processeur ou partage une ressource (suite end-to-end, build, port, base de
+données) tourne seul. Un échec apparu pendant une exécution en parallèle se relance seul avant
+d'être rapporté : un délai dépassé par manque de processeur n'est pas un défaut du code, un échec
+qui se reproduit seul en est un.
+
+## 2. Documentation à jour
+
+Avant la suite complète, appliquer le skill `documentation` : il met à jour `docs/`, le `README.md`
+racine et `AGENTS.md` quand le changement touche une information documentée, dans le même commit.
+La revue (§ 3) relit aussi ces fichiers.
+
+## 3. Revue indépendante
+
+Avant chaque commit, le travail est relu selon le skill `revue` : un relecteur qui n'a pas écrit
+le code, sur le modèle le plus performant disponible, reçoit le diff et les règles du dépôt, pas
+les conclusions de l'auteur.
+
+Chaque constat est corrigé, ou écarté avec une raison écrite. La synthèse (constats, suite
+donnée) est présentée au propriétaire avec le message de commit, avant son accord. Après
+correction, la suite complète (§ 1) est relancée.
