@@ -10,11 +10,28 @@ pas ce qui est écrit. La revue porte sur le **diff à committer**, après la mi
 documentation et la suite de vérification (`.claude/rules/verification-avant-commit.md`). Pour
 une revue de tout le code suivie dans le temps : skill optionnel `revue-complete`.
 
-## 1. Choisir le relecteur
+## 1. Choisir le relecteur selon le risque du diff
 
-- Un sous-agent neuf, sur le modèle le plus performant disponible, quand l'outil le permet.
-- À défaut, une relecture en deux temps dans la même session : relire le diff brut de bout en
-  bout, sans s'appuyer sur ce dont on se souvient avoir fait.
+La revue a lieu avant chaque commit, sans exception pour un correctif « évident » ni pour un
+correctif urgent : l'urgence ne baisse pas le niveau, seul ce que touche le diff le fixe. Un
+diff mixte prend le niveau le plus élevé de ce qu'il touche ; un lockfile modifié avec du code
+garde en plus ses propres vérifications.
+
+| Niveau | Ce que touche le diff | Relecteur |
+| --- | --- | --- |
+| Critique | Contrôle d'accès, authentification et session ; argent ; données personnelles et secrets ; migrations et suppressions de données ; <À REMPLIR : ce qui coûte le plus cher au projet en cas d'erreur> | le modèle le plus performant, raisonnement maximal |
+| Complexe | Logique métier, concurrence et état partagé, intégrations externes ; <À REMPLIR> | un modèle performant, raisonnement élevé |
+| Courant | Écran ou composant sans logique, styles, textes, documentation, configuration, CI | un modèle rapide |
+| Lockfile seul | lockfile sans autre fichier | pas de relecteur : installation propre depuis le lockfile, build, audit des dépendances (<À REMPLIR : commandes de l'écosystème>), et chaque paquet ajouté ou changé doit être attendu |
+
+Avec Claude Code : sous-agent `model: "fable"` et `effort: "max"` (critique), `model: "opus"` et
+`effort: "xhigh"` (complexe), `model: "sonnet"` (courant). Relecteur critique indisponible ou
+limite atteinte : repli sur celui du niveau complexe.
+
+- Un sous-agent neuf quand l'outil le permet. À défaut, une relecture en deux temps dans la
+  même session : relire le diff brut de bout en bout, sans s'appuyer sur ce dont on se souvient
+  avoir fait.
+- Annoncer au propriétaire le niveau retenu avant de lancer la revue.
 
 ## 2. Lui donner la matière, pas les conclusions
 
@@ -57,6 +74,7 @@ quel résultat faux. Un doute s'écrit comme un doute, pas comme un fait.
 - Le vérifier dans le code avant de le croire : un relecteur se trompe aussi.
 - Le corriger, ou l'écarter **avec une raison écrite**. Aucun constat ne disparaît en silence.
 - Après toute correction, relancer la suite complète de vérification.
+- Un bug confirmé, quand il est testable, devient un test de régression dans le même commit.
 
 ## 5. Présenter la synthèse
 

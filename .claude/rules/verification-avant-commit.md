@@ -62,8 +62,8 @@ La revue (§ 3) relit aussi ces fichiers.
 ## 3. Revue indépendante
 
 Avant chaque commit, le travail est relu selon le skill `revue` : un relecteur qui n'a pas écrit
-le code, sur le modèle le plus performant disponible, reçoit le diff et les règles du dépôt, pas
-les conclusions de l'auteur.
+le code, choisi selon le risque de ce que touche le diff, reçoit le diff et les règles du dépôt,
+pas les conclusions de l'auteur.
 
 Chaque constat est corrigé, ou écarté avec une raison écrite. La synthèse (constats, suite
 donnée) est présentée au propriétaire avec le message de commit, avant son accord. Après
