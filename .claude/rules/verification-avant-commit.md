@@ -3,7 +3,9 @@
 Ces règles s'appliquent à chaque commit et à chaque fin de tâche, sans exception. Elles
 complètent le skill `commit`. Les commandes sont celles de `AGENTS.md` (§ Commandes) ; une ligne
 qui n'y figure pas est sans objet pour ce projet, et on le dit dans le rapport ; une ligne que
-le projet n'a pas encore remplie se demande au propriétaire, elle ne se devine pas.
+le projet n'a pas encore remplie se demande au propriétaire, elle ne se devine pas. Exception :
+tant que le dépôt n'a pas de code applicatif et qu'aucune commande n'est définie, il n'y a pas de
+suite à lancer ; le rapport le dit.
 
 ## Ordre
 
@@ -44,6 +46,19 @@ de contournement des hooks (`--no-verify`).
 
 Un test qui échoue : corriger le code s'il révèle une régression ; corriger le test seulement
 s'il est lui-même faux, et dire lequel des deux dans le rapport.
+
+### Un garde-fou se voit échouer
+
+Un test ou une règle d'outillage qui protège un invariant de sécurité ou d'architecture est vu en
+échec au moins une fois. Les tests de mutation le font ; sans eux, casser le code exprès :
+
+1. **témoin** : lancer la commande sur le code sain ; elle doit être verte, sinon l'essai ne prouve
+   rien ;
+2. casser ou retirer ce que le test protège, et relancer : l'erreur compte comme détectée si **ce
+   test** échoue pour cette raison, pas si la commande échoue ;
+3. restaurer, relancer, et vérifier par `git diff` qu'il ne reste rien de la casse.
+
+Le rapport dit ce qui a été cassé et quel test l'a vu.
 
 ### En parallèle, dès que c'est possible
 
