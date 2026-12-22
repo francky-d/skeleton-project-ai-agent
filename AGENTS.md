@@ -49,7 +49,7 @@ purement conversationnels où aucun skill ne se déclencherait.
 <À REMPLIR : deux ou trois lignes. Ce que fait le produit, pour qui, et la forme du dépôt
 (application seule, monorepo, bibliothèque…). Langage et framework principaux.>
 
-Documentation : `docs/README.md`. Ce que fait le produit : `docs/fonctionnel/`.
+Documentation : [`docs/README.md`](docs/README.md). Ce que fait le produit : [`docs/fonctionnel/`](docs/fonctionnel/).
 
 « Le propriétaire », dans les règles et les skills, est la personne qui dirige le projet et
 valide les décisions : <À REMPLIR : nom ou rôle>.
@@ -93,12 +93,12 @@ par fichier.>
 - **Le code se lit comme une phrase d'anglais parlé.** Des noms explicites, choisis en lisant
   l'appel : fonctions en verbes, booléens en questions, aucune abréviation, aucune valeur
   magique. S'il faut ouvrir une déclaration pour comprendre une ligne, renommer ou extraire.
-  Détail : `.claude/rules/code-lisible.md`.
+  Détail : [`.claude/rules/code-lisible.md`](.claude/rules/code-lisible.md).
 - **Un commentaire seulement quand il est nécessaire**, c'est-à-dire quand il explique ce que le
   code ne peut pas dire : une logique complexe, une contrainte extérieure, un choix qui
   surprendrait. Jamais pour paraphraser une ligne, décrire un paramètre, raconter l'historique
   ou résumer ce qui vient d'être fait. Par défaut : aucun commentaire. Avant d'en écrire un,
-  chercher le nom qui le rendrait inutile. Détail : `.claude/rules/commentaires.md`.
+  chercher le nom qui le rendrait inutile. Détail : [`.claude/rules/commentaires.md`](.claude/rules/commentaires.md).
 - Ces deux règles valent aussi pour le code existant : le modifier n'est pas une occasion d'y
   ajouter des commentaires, et un commentaire qui dit un pourquoi ne se retire pas.
 
@@ -108,8 +108,8 @@ par fichier.>
   de contexte, dans l'ordre où elles priment>.
 - Un conflit entre deux sources se pose au propriétaire, jamais tranché seul. Aucune règle
   métier, aucun écran, aucun rôle inventé.
-- Décisions et questions ouvertes : `docs/projet/decisions.md`. Plan et statuts :
-  `docs/projet/plan.md`.
+- Décisions et questions ouvertes : [`docs/projet/decisions.md`](docs/projet/decisions.md). Plan et statuts :
+  [`docs/projet/plan.md`](docs/projet/plan.md).
 
 # Règles et skills
 
@@ -119,16 +119,16 @@ lit à ces chemins.
 
 | Fichier | Quand |
 | --- | --- |
-| `.claude/rules/dependances.md` | avant d'installer, d'exécuter sans l'installer, de remplacer ou de monter d'une version majeure une dépendance |
-| `.claude/rules/code-lisible.md` | à chaque écriture de code |
-| `.claude/rules/commentaires.md` | à chaque écriture de code |
-| `.claude/rules/verification-avant-commit.md` | avant chaque commit et chaque fin de tâche |
-| `.claude/skills/plan/SKILL.md` | pour découper le travail en tâches, et avant d'en commencer une |
-| `.claude/skills/documentation/SKILL.md` | avant de proposer un commit |
-| `.claude/skills/revue/SKILL.md` | avant chaque commit, après la documentation |
-| `.claude/skills/commit/SKILL.md` | pour découper et rédiger les commits |
+| [`.claude/rules/dependances.md`](.claude/rules/dependances.md) | avant d'installer, d'exécuter sans l'installer, de remplacer ou de monter d'une version majeure une dépendance |
+| [`.claude/rules/code-lisible.md`](.claude/rules/code-lisible.md) | à chaque écriture de code |
+| [`.claude/rules/commentaires.md`](.claude/rules/commentaires.md) | à chaque écriture de code |
+| [`.claude/rules/verification-avant-commit.md`](.claude/rules/verification-avant-commit.md) | avant chaque commit et chaque fin de tâche |
+| [`.claude/skills/plan/SKILL.md`](.claude/skills/plan/SKILL.md) | pour découper le travail en tâches, et avant d'en commencer une |
+| [`.claude/skills/documentation/SKILL.md`](.claude/skills/documentation/SKILL.md) | avant de proposer un commit |
+| [`.claude/skills/revue/SKILL.md`](.claude/skills/revue/SKILL.md) | avant chaque commit, après la documentation |
+| [`.claude/skills/commit/SKILL.md`](.claude/skills/commit/SKILL.md) | pour découper et rédiger les commits |
 
-Skills à activer selon le projet : `optional/README.md` (ligne à retirer avec le dossier).
+Skills à activer selon le projet : [`optional/README.md`](optional/README.md) (ligne à retirer avec le dossier).
 
 # Environnements et données réelles
 

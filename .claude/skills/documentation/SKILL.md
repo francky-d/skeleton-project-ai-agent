@@ -35,12 +35,15 @@ Chaque information a une place unique. Mettre à jour celle-là ; ailleurs, un l
 
 | Le changement touche… | Mettre à jour |
 | --- | --- |
-| une dépendance (ajout, retrait, version) | `docs/technique/technologies.md` ; la raison du choix dans `docs/projet/decisions.md` |
-| une commande, une variable d'environnement, une procédure, un prérequis | `docs/technique/developpement.md` ; le `README.md` racine seulement si « Démarrer » change |
+| une dépendance (ajout, retrait, version) | `docs/technique/technologies.md`, raison du choix comprise ; `docs/projet/decisions.md` seulement si le choix remplit son critère d'entrée |
+| la pile : langage, runtime, front, back, tests, qualité, CI, hébergement | `docs/technique/technologies.md`, § La pile par couche |
+| un prérequis, le lancement en local | le `README.md` racine ; `docs/technique/developpement.md` y renvoie |
+| une commande, une variable d'environnement, une procédure | `docs/technique/developpement.md` |
 | une couche, un module, un sens de dépendance, un flux, un modèle de données, un fichier généré, un niveau de test | `docs/technique/architecture.md` (diagrammes compris) |
 | une convention de code, de test ou d'interface | `docs/technique/conventions.md`, ou la source qu'il cite (règles de `.claude/rules/`, skills) |
 | une fonctionnalité visible : écran, règle métier, statut (prévu → en cours → disponible), question ouverte | `docs/fonctionnel/` : la section de la fonctionnalité et le tableau de `docs/fonctionnel/README.md` |
-| une décision prise ou ouverte | `docs/projet/decisions.md` |
+| une décision prise ou ouverte, si elle remplit le critère d'entrée du fichier | `docs/projet/decisions.md` |
+| un document reçu (spécification, maquette, schéma) | `docs/sources/`, tel quel, et la liste de son `README.md` ; `AGENTS.md` (§ Sources) s'il fait foi |
 | l'avancement d'une tâche du plan | `docs/projet/plan.md`, selon le skill `plan` (statut et ce qui a été livré) |
 | un fait qu'un agent doit connaître à chaque session | `AGENTS.md` (voir § 4) |
 
@@ -72,13 +75,20 @@ jour les index (`docs/README.md`) quand un document est ajouté ou déplacé.
     chaque package »),
     un fichier qui n'est pas dans le dépôt (`.env`), et tout chemin dans un titre, un bloc de
     code ou un diagramme.
-  - Ne sont pas concernés `AGENTS.md`, `CLAUDE.md` et `.claude/` (règles et skills) : chargés
-    dans le contexte de l'agent à chaque session, ils gardent des chemins nus en backticks.
+  - `AGENTS.md` suit la même règle : le propriétaire le lit aussi. Ne sont pas concernés
+    `CLAUDE.md` et `.claude/` (règles et skills), qui gardent des chemins nus en backticks.
 - Chaque document commence, sous son titre, par un paragraphe qui dit ce qu'il contient et
   comment il est organisé ; un nouveau document aussi, et ce paragraphe suit le contenu quand il
   change.
-- Décrire **l'état réel** : ce qui est livré est au présent ; ce qui ne l'est pas est marqué
-  « cible » ou « prévu », avec l'étape du plan.
+- Ne documenter que **ce qui existe**, au présent. Pas de section « à venir » ni « pas encore
+  disponible » : ce qui est prévu s'écrit dans la tâche du plan qui le livrera. Seule exception,
+  le tableau de `docs/fonctionnel/README.md`, qui liste une fonctionnalité prévue en une ligne.
+- Le `README.md` racine s'adresse à qui découvre le projet : introduction, prérequis, lancement en
+  local, liens. Il renvoie à `docs/projet/decisions.md` sans citer d'identifiant `D-n`.
+- Dans un diagramme, ce que la source ne dit pas est marqué « hypothèse » et renvoie à la question
+  ouverte qui le tranchera. Un échange entre plusieurs composants se montre par un diagramme de
+  séquence Mermaid.
+- Les documents de `docs/sources/` ne se modifient pas et sont exclus des formateurs.
 - Vérifier chaque affirmation dans le code avant de l'écrire : la commande existe, le chemin
   existe, la version est celle du fichier de verrouillage. Ne rien supposer.
 - Ne jamais recopier un paragraphe d'un document dans un autre : renvoyer par un lien.
@@ -120,7 +130,10 @@ signaler explicitement comme une intention non protégée.
 - Liens relatifs valides : chaque lien mène à un fichier ou un dossier qui existe, et chaque
   ancrage de ligne vise encore l'endroit dont parle le texte.
 - Aucun chemin du dépôt cité sans lien dans un document lu par une personne, hors des exceptions
-  du § 3.
+  du § 3. Se relit à chaque document écrit, pas seulement au moment du commit.
+- Les liens cassés se cherchent par un contrôle automatique de la suite de vérification, quand le
+  projet en a un ; dès qu'il a du code, en proposer un.
+- L'en-tête `description` d'un skill ou d'une règle modifiés dit encore vrai.
 - Diagrammes confrontés au code qu'ils décrivent.
 - Dans le message qui propose le commit, une ligne : « Documentation : … mise à jour » avec les
   fichiers et ce qui change dans chacun, ou « Documentation : aucun changement nécessaire » avec

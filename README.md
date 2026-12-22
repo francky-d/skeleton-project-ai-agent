@@ -6,11 +6,24 @@ contient aucun code et ne suppose aucun outil : chaque projet y inscrit ses comm
 
 ## Démarrer un projet
 
+À faire en tout premier, avant d'essayer ou d'installer le moindre outil : la règle des dépendances
+s'applique dès l'intégration.
+
 1. Copier le squelette dans le nouveau dépôt, dossiers cachés compris, sans son `.git` :
 
    ```bash
    rsync -a --exclude .git <chemin-du-squelette>/ <nouveau-dépôt>/
    ```
+
+   Dans un dépôt qui contient déjà des fichiers, ne rien écraser, puis lister ce qui diffère et le
+   fusionner à la main ([`README.md`](README.md), [`.gitignore`](.gitignore)…) :
+
+   ```bash
+   rsync -a --ignore-existing --exclude .git <chemin-du-squelette>/ <dépôt>/
+   diff -rq --exclude .git <chemin-du-squelette> <dépôt> | grep '^Files'
+   ```
+
+   Ranger les documents déjà présents (spécification, maquettes, schémas) dans [`docs/sources/`](docs/sources/).
 
 2. Compléter [`.gitignore`](.gitignore) pour le langage et les outils du projet.
 3. Remplir les champs, en commençant par [`AGENTS.md`](AGENTS.md) (§ Projet, Commandes, Architecture, Langue,
@@ -20,9 +33,14 @@ contient aucun code et ne suppose aucun outil : chaque projet y inscrit ses comm
    grep -rn "À REMPLIR" --exclude-dir=.git --exclude-dir=optional .
    ```
 
+   Un champ qui ne peut pas encore être rempli est rattaché à une tâche de
+   [`docs/projet/plan.md`](docs/projet/plan.md) : aucun ne reste sans tâche.
+
 4. Activer les skills optionnels utiles ([`optional/README.md`](optional/README.md)), puis supprimer [`optional/`](optional/) et la
    ligne d'[`AGENTS.md`](AGENTS.md) qui y renvoie.
-5. Remplacer ce [`README.md`](README.md) par celui du projet.
+5. Remplacer ce [`README.md`](README.md) par celui du projet, depuis son gabarit
+   [`README.template.md`](README.template.md) : `mv README.template.md README.md`, puis le remplir.
+6. Committer, tâche 0.1 du plan passée à ✅ dans ce même commit.
 
 ## Contenu
 
@@ -34,7 +52,8 @@ contient aucun code et ne suppose aucun outil : chaque projet y inscrit ses comm
 | [`.claude/rules/`](.claude/rules/) | Règles que Claude Code charge à chaque session, et que les autres agents trouvent par le tableau d'[`AGENTS.md`](AGENTS.md) : code lisible, commentaires réduits au nécessaire, dépendances soumises à accord, vérification avant commit. |
 | [`.claude/skills/`](.claude/skills/) | Skills actifs : `plan`, `documentation`, `revue`, `commit`. |
 | [`optional/skills/`](optional/skills/) | Skills à activer selon le projet, non chargés tant qu'ils restent ici. |
-| [`docs/`](docs/) | Gabarits de la documentation que le skill `documentation` tient à jour. |
+| [`docs/`](docs/) | Gabarits de la documentation que le skill `documentation` tient à jour, et les documents reçus ([`docs/sources/`](docs/sources/)). |
+| [`README.template.md`](README.template.md) | Gabarit du README du projet : introduction, prérequis, documentation. |
 
 ## Le cycle avant chaque commit
 

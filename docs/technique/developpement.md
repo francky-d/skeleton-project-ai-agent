@@ -1,6 +1,7 @@
 # Développement
 
-Ce qu'il faut pour travailler sur le projet : prérequis, installation, commandes, variables
-d'environnement, procédures (publication, migration, déploiement).
+Travailler sur le projet : commandes, variables d'environnement, procédures (publication,
+migration, déploiement). Les prérequis et le lancement en local sont dans le
+[`README.md`](../../README.md) racine.
 
 <À REMPLIR>
