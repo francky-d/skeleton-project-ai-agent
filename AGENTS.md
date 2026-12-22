@@ -145,7 +145,7 @@ Skills à activer selon le projet : `optional/README.md` (ligne à retirer avec 
 
 <À REMPLIR au fil du projet : ce qui a déjà fait perdre du temps et ne se lit pas dans le code
 (particularité d'un outil, d'une version, de l'environnement). Une ligne par piège, avec la
-décision qui le consigne.>
+décision qui le consigne s'il y en a une.>
 
 Quand un défaut revient ou a coûté cher : en chercher la cause, corriger tous les cas semblables,
 ajouter le contrôle automatique qui l'aurait arrêté, puis noter ici ce que le code ne dit pas.

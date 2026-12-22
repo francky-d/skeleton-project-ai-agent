@@ -58,7 +58,8 @@ au début du projet.
 
 - Installer en version exacte quand le gestionnaire le permet, et committer le fichier de
   verrouillage.
-- Consigner le choix et son comparatif dans `docs/projet/decisions.md`, et la dépendance dans
-  `docs/technique/technologies.md`.
+- Inscrire la dépendance dans `docs/technique/technologies.md`, avec sa catégorie et la raison du
+  choix en une phrase. Une entrée dans `docs/projet/decisions.md` seulement si le choix remplit le
+  critère de ce fichier (difficile à défaire, structurant).
 - Un code d'installation, direct ou transitif, n'est autorisé qu'après lecture ; le verdict fait
   partie de la demande.

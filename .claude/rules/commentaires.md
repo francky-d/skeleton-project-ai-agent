@@ -9,8 +9,12 @@ dire, en une ou deux lignes, dans la langue fixée par `AGENTS.md` (§ Langue).
 
 - une logique complexe dont le pourquoi ne se lit pas (calcul, ordre d'appels imposé, cas limite) ;
 - une contrainte extérieure au code : comportement d'une plateforme, d'une bibliothèque ou d'un
-  service, avec la décision qui la consigne (`D-12`, voir `docs/projet/decisions.md`) ;
-- un choix qui surprendrait un relecteur et qu'il serait tenté de « corriger ».
+  service, avec la décision qui la consigne s'il y en a une (`D-12`, voir
+  `docs/projet/decisions.md`) dans le code applicatif ; dans l'outillage (`Dockerfile`, `Makefile`, CI, configuration), le pourquoi seul,
+  sans numéro de décision ;
+- un choix qui surprendrait un relecteur et qu'il serait tenté de « corriger », sauf si un test
+  échoue quand on le corrige ou si la documentation technique l'explique : alors aucun
+  commentaire. Ce que fait une option d'outil ne s'explique pas ; la contrainte qu'elle impose, si.
 
 ## Ne pas écrire
 
