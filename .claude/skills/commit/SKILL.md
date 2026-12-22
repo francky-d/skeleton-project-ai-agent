@@ -97,6 +97,20 @@ découpage.
 Pour chaque commit, **indexer seulement les fichiers de son groupe**. Entre deux commits,
 vérifier par `git status` que seuls les fichiers voulus sont indexés.
 
+Un même fichier touché par deux groupes (souvent `docs/projet/plan.md`) s'indexe en partie.
+`git add -p` est interactif, donc inutilisable par un agent : passer par un patch, qui laisse le
+fichier de travail intact.
+
+1. `git diff -- <fichier> > <fichier temporaire hors du dépôt>` ;
+2. n'y garder que l'en-tête et les blocs `@@` du groupe ;
+3. `git apply --cached <patch>`, puis `git diff --cached` pour contrôler ce qui part.
+
+Deux groupes dans un même bloc, par exemple deux lignes voisines d'un tableau : écrire la version
+intermédiaire dans un fichier temporaire, à partir de `git show :<fichier>`, puis l'indexer sans
+toucher au fichier de travail :
+`git update-index --cacheinfo 100644,$(git hash-object -w <temporaire>),<fichier>`
+(`100755` pour un exécutable).
+
 ## Étape 3 — Ranger la documentation dans son groupe
 
 La documentation mise à jour à l'étape 0 suit le découpage du code : chaque fichier de `docs/` mis à jour rejoint le groupe du code qu'il
