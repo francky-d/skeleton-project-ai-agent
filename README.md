@@ -49,7 +49,7 @@ s'applique dès l'intégration.
 | [`AGENTS.md`](AGENTS.md) | Source unique des instructions, pour les agents qui suivent la convention `AGENTS.md` : ton des réponses (« Critique franche »), projet, commandes, architecture, priorité des sources, pièges. |
 | [`CLAUDE.md`](CLAUDE.md) | Une seule ligne, `@AGENTS.md` : Claude Code charge ainsi le même fichier. |
 | [`.claude/settings.json`](.claude/settings.json) | Pour Claude Code : interdit la lecture des `.env` à toute profondeur (sauf `.env.example`) et retire l'attribution à une IA des commits. N'arrête ni un `grep` ni un script qui ouvre le fichier. |
-| [`.claude/rules/`](.claude/rules/) | Règles que Claude Code charge à chaque session, et que les autres agents trouvent par le tableau d'[`AGENTS.md`](AGENTS.md) : code lisible, commentaires réduits au nécessaire, dépendances soumises à accord, vérification avant commit. |
+| [`.claude/rules/`](.claude/rules/) | Règles que Claude Code charge à chaque session, et que les autres agents trouvent par le tableau d'[`AGENTS.md`](AGENTS.md) : code lisible, conception (SOLID, sans échafaudage), commentaires réduits au nécessaire, dépendances soumises à accord, vérification avant commit. |
 | [`.claude/skills/`](.claude/skills/) | Skills actifs : `plan`, `documentation`, `revue`, `commit`. |
 | [`optional/skills/`](optional/skills/) | Skills à activer selon le projet, non chargés tant qu'ils restent ici. |
 | [`docs/`](docs/) | Gabarits de la documentation que le skill `documentation` tient à jour, et les documents reçus ([`docs/sources/`](docs/sources/)). |

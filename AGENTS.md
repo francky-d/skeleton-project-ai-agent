@@ -103,8 +103,11 @@ par fichier.>
   surprendrait. Jamais pour paraphraser une ligne, décrire un paramètre, raconter l'historique
   ou résumer ce qui vient d'être fait. Par défaut : aucun commentaire. Avant d'en écrire un,
   chercher le nom qui le rendrait inutile. Détail : [`.claude/rules/commentaires.md`](.claude/rules/commentaires.md).
-- Ces deux règles valent aussi pour le code existant : le modifier n'est pas une occasion d'y
-  ajouter des commentaires, et un commentaire qui dit un pourquoi ne se retire pas.
+- **Un module n'a qu'une raison de changer, et une abstraction se justifie.** Les principes SOLID
+  servent les changements réels, jamais une couche « au cas où ». Détail :
+  [`.claude/rules/conception.md`](.claude/rules/conception.md).
+- Les deux premières règles valent aussi pour le code existant : le modifier n'est pas une occasion
+  d'y ajouter des commentaires, et un commentaire qui dit un pourquoi ne se retire pas.
 
 # Sources et priorité
 
@@ -127,8 +130,7 @@ lit à ces chemins.
 | Fichier | Quand |
 | --- | --- |
 | [`.claude/rules/dependances.md`](.claude/rules/dependances.md) | avant d'installer, d'exécuter sans l'installer, de remplacer ou de monter d'une version majeure une dépendance |
-| [`.claude/rules/code-lisible.md`](.claude/rules/code-lisible.md) | à chaque écriture de code |
-| [`.claude/rules/commentaires.md`](.claude/rules/commentaires.md) | à chaque écriture de code |
+| [`code-lisible.md`](.claude/rules/code-lisible.md), [`commentaires.md`](.claude/rules/commentaires.md), [`conception.md`](.claude/rules/conception.md) de `.claude/rules/` | à chaque écriture de code |
 | [`.claude/rules/verification-avant-commit.md`](.claude/rules/verification-avant-commit.md) | avant chaque commit et chaque fin de tâche |
 | [`.claude/skills/plan/SKILL.md`](.claude/skills/plan/SKILL.md) | pour découper le travail en tâches, et avant d'en commencer une |
 | [`.claude/skills/documentation/SKILL.md`](.claude/skills/documentation/SKILL.md) | avant de proposer un commit |

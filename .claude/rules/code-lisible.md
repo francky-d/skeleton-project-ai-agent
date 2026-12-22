@@ -1,7 +1,8 @@
 # Code lisible
 
 Cette règle s'applique à tout le code du dépôt, tests compris, quel que soit le langage. Elle va
-avec `commentaires.md` : un code qui se lit de lui-même n'a pas besoin qu'on le commente.
+avec `commentaires.md` : un code qui se lit de lui-même n'a pas besoin qu'on le commente. Le
+découpage en modules et en contrats est dans `conception.md`.
 
 Le code se lit comme une phrase d'anglais parlé. Un appel se comprend sans ouvrir la déclaration
 de ce qu'il appelle, et la version qui se lit n'a besoin d'aucun commentaire.
