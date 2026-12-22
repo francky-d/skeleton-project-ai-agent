@@ -69,6 +69,9 @@ possède ou vient d'envoyer.
 - Détails d'erreur exposés.
 - Secrets dans une variable livrée au client (variable « publique » d'un bundle).
 - Données personnelles envoyées à un service tiers de supervision ou d'analyse.
+- Service de développement publié sur toutes les interfaces : un port de conteneur se publie sur
+  `127.0.0.1` seulement, car Docker peut contourner le pare-feu de l'hôte.
+- Image tierce qui reçoit le socket Docker : l'équivalent d'un accès root à l'hôte, à signaler.
 
 ### Points d'entrée sans interface
 
@@ -112,11 +115,18 @@ même quand l'outil d'audit se tait : les éditeurs publient souvent avant les b
 3. **Intégration continue et chaîne d'approvisionnement** : chaque action ou image tierce épinglée
    par un condensat complet (SHA de commit, digest), sa version en commentaire, car une étiquette
    peut être déplacée ; permissions minimales des jetons ; alertes et demandes de fusion de
-   sécurité ouvertes ; code exécuté à l'installation des dépendances.
+   sécurité ouvertes ; code exécuté à l'installation des dépendances. Cache de dépendances : un
+   pipeline de demande de fusion ne doit pas pouvoir écrire un cache que relit une branche de
+   confiance. GitHub l'isole par référence ; GitLab ne sépare par défaut que branches protégées et
+   non protégées : vérifier que ce réglage est actif.
 4. **Outils de test et navigateurs** embarqués, quand ils téléchargent leur propre binaire.
 5. **Code tiers chargé à l'exécution**, hors fichier de verrouillage (scripts servis par un
    tiers) : version demandée, intégrité, présence dans la politique de contenu.
-6. **Infrastructure décrite dans le dépôt** : images de base, modules, droits accordés.
+6. **Infrastructure décrite dans le dépôt** : images de base, modules, droits accordés. Mesurer les
+   vulnérabilités d'une image avant de la choisir, puis à chaque montée, avec un analyseur fixé par
+   condensat, validé comme toute dépendance, qui lit l'image exportée en archive et non le socket
+   Docker. Retirer de l'image finale ce qui ne sert qu'à la construire (gestionnaire de paquets,
+   compilateur).
 
 Rapporter cette partie en tableau : couche · outil · version installée · dernière version
 corrigée · avis · action.
