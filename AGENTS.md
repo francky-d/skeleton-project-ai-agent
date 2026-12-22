@@ -54,6 +54,9 @@ Documentation : [`docs/README.md`](docs/README.md). Ce que fait le produit : [`d
 « Le propriétaire », dans les règles et les skills, est la personne qui dirige le projet et
 valide les décisions : <À REMPLIR : nom ou rôle>.
 
+Projet confidentiel : <À REMPLIR : oui ou non. Oui : rien du projet ne se copie dans un outil ou un
+service externe, recherche en ligne comprise, sans accord du propriétaire.>
+
 # Commandes
 
 <À REMPLIR : seulement les commandes qu'un agent ne peut pas deviner. Supprimer les lignes sans
@@ -63,6 +66,7 @@ objet. Les règles et les skills renvoient à cette section plutôt que de nomme
 | --- | --- |
 | Installer les dépendances | `<À REMPLIR>` |
 | Lancer l'application en local | `<À REMPLIR>` |
+| Suite complète avant un commit, en une commande (`make check`, `npm run check`…) | `<À REMPLIR>` |
 | Tests unitaires | `<À REMPLIR>` |
 | Tests d'intégration ou end-to-end | `<À REMPLIR>` |
 | Vérification des types ou analyse statique | `<À REMPLIR>` |
@@ -108,6 +112,9 @@ par fichier.>
   de contexte, dans l'ordre où elles priment>.
 - Un conflit entre deux sources se pose au propriétaire, jamais tranché seul. Aucune règle
   métier, aucun écran, aucun rôle inventé.
+- Une question au propriétaire passe par l'outil de questions de l'agent quand il existe (dans
+  Claude Code, `AskUserQuestion`). Sa boîte de dialogue peut cacher le texte qui précède : chaque
+  question se suffit à elle-même, explication comprise, l'option recommandée en premier.
 - Décisions et questions ouvertes : [`docs/projet/decisions.md`](docs/projet/decisions.md). Plan et statuts :
   [`docs/projet/plan.md`](docs/projet/plan.md).
 
