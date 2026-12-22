@@ -1,0 +1,25 @@
+#!/bin/sh
+# Refuse le push tant que le plan poussé porte une tâche à relire en revue groupée.
+# Lit le plan du commit poussé, pas celui du dossier de travail.
+set -eu
+
+plan=docs/projet/plan.md
+pending_review='(revue groupée à faire)'
+status=0
+
+while read -r _local_ref local_sha _remote_ref _remote_sha; do
+    case "$local_sha" in
+        *[!0]*) ;;
+        *) continue ;;
+    esac
+
+    pending_tasks=$(git show "$local_sha:$plan" 2>/dev/null | LC_ALL=C grep -F "$pending_review" || true)
+
+    if [ -n "$pending_tasks" ]; then
+        echo "Push refusé : relire d'abord ces tâches (skill revue, revue groupée)." >&2
+        echo "$pending_tasks" >&2
+        status=1
+    fi
+done
+
+exit "$status"

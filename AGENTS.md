@@ -134,7 +134,7 @@ lit à ces chemins.
 | [`.claude/rules/verification-avant-commit.md`](.claude/rules/verification-avant-commit.md) | avant chaque commit et chaque fin de tâche |
 | [`.claude/skills/plan/SKILL.md`](.claude/skills/plan/SKILL.md) | pour découper le travail en tâches, et avant d'en commencer une |
 | [`.claude/skills/documentation/SKILL.md`](.claude/skills/documentation/SKILL.md) | avant de proposer un commit |
-| [`.claude/skills/revue/SKILL.md`](.claude/skills/revue/SKILL.md) | avant chaque commit, après la documentation |
+| [`.claude/skills/revue/SKILL.md`](.claude/skills/revue/SKILL.md) | avant le commit d'un changement critique ou complexe ; avant le push pour les autres |
 | [`.claude/skills/commit/SKILL.md`](.claude/skills/commit/SKILL.md) | pour découper et rédiger les commits |
 
 Skills à activer selon le projet : [`optional/README.md`](optional/README.md) (ligne à retirer avec le dossier).

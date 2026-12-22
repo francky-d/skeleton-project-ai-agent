@@ -2,7 +2,8 @@
 
 Point de départ d'un nouveau dépôt, quel que soit le langage ou le framework : instructions
 d'agent ([`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md)), règles de travail, skills et gabarits de documentation. Il ne
-contient aucun code et ne suppose aucun outil : chaque projet y inscrit ses commandes.
+contient aucun code applicatif et ne suppose aucun outil hors de git : chaque projet y inscrit ses
+commandes.
 
 ## Démarrer un projet
 
@@ -40,7 +41,14 @@ s'applique dès l'intégration.
    ligne d'[`AGENTS.md`](AGENTS.md) qui y renvoie.
 5. Remplacer ce [`README.md`](README.md) par celui du projet, depuis son gabarit
    [`README.template.md`](README.template.md) : `mv README.template.md README.md`, puis le remplir.
-6. Committer, tâche 0.1 du plan passée à ✅ dans ce même commit.
+6. Activer le hook qui refuse un push non relu, une fois par clone :
+
+   ```bash
+   git config core.hooksPath scripts/git-hooks
+   ```
+
+7. Committer, tâche 0.1 du plan passée à ✅ dans ce même commit. Sa revue ne porte que sur ce qui
+   diffère du squelette, déjà relu.
 
 ## Contenu
 
@@ -53,13 +61,14 @@ s'applique dès l'intégration.
 | [`.claude/skills/`](.claude/skills/) | Skills actifs : `plan`, `documentation`, `revue`, `commit`. |
 | [`optional/skills/`](optional/skills/) | Skills à activer selon le projet, non chargés tant qu'ils restent ici. |
 | [`docs/`](docs/) | Gabarits de la documentation que le skill `documentation` tient à jour, et les documents reçus ([`docs/sources/`](docs/sources/)). |
+| [`scripts/git-hooks/pre-push`](scripts/git-hooks/pre-push) | Refuse le push tant que le plan porte « revue groupée à faire ». |
 | [`README.template.md`](README.template.md) | Gabarit du README du projet : introduction, prérequis, documentation. |
 
 ## Le cycle avant chaque commit
 
-Skill `documentation` → suite de vérification → skill `revue` → corrections et suite relancée →
-skill `commit`, qui propose les messages et ne commite ni ne pousse sans demande. L'ordre est
-fixé par [`.claude/rules/verification-avant-commit.md`](.claude/rules/verification-avant-commit.md), seule source.
+Skill `documentation` → contrôles rapides → skill `revue` → corrections → suite complète → skill
+`commit`, qui propose les messages et ne commite ni ne pousse sans demande. Un changement courant
+est relu plus tard, en revue groupée, toujours avant le push. L'ordre est fixé par [`.claude/rules/verification-avant-commit.md`](.claude/rules/verification-avant-commit.md), seule source.
 
 ## Ajouter une règle ou un skill
 

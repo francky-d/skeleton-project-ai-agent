@@ -19,6 +19,8 @@ se commence pas : elle s'y ajoute d'abord.
 - **✅ Fait** veut dire vérifié (`.claude/rules/verification-avant-commit.md`) et commité, pas
   « écrit ». La cellule dit en une phrase ce qui a été livré, avec les fichiers clés, et tout
   écart à ce qui était prévu.
+- **(revue groupée à faire)** s'ajoute à la cellule, ✅ ou 🟡, dès qu'un commit de niveau Courant (skill
+  `revue`) y a contribué, et reste jusqu'à cette revue.
 - Pas de statut « bloqué » : une tâche qui attend reste ⬜ (ou 🟡 si elle est commencée), et la
   colonne « Dépend de » nomme ce qu'elle attend : une autre tâche, une décision ouverte (`D-n` de
   `docs/projet/decisions.md`) ou quelqu'un d'extérieur.
@@ -53,8 +55,10 @@ Une tâche a la bonne taille quand :
 Trop grosse si l'on ne sait pas dire quand elle est finie ; trop petite si elle n'a aucun
 résultat observable seule (un renommage, un fichier de configuration isolé).
 
-Chaque tâche porte sa vérification, sa documentation et sa revue, et se termine par son commit,
-après accord du propriétaire. Pas de tâche de fin de lot pour vérifier, documenter ou committer.
+Chaque tâche porte sa vérification et sa documentation, et se termine par son commit, après accord
+du propriétaire. Sa revue la précède si elle est critique ou complexe ; sinon elle est groupée, au
+plus tard à la fin du lot. Pas de tâche de fin de lot pour vérifier, documenter, relire ou
+committer.
 
 Ordonner par dépendance, pas par envie : ce qui débloque le plus de tâches d'abord, ce qui
 attend une décision à la fin.
@@ -90,7 +94,7 @@ Un titre de niveau 2 et un tableau par lot. Colonnes : identifiant, tâche, sour
 - **À la fin** : passer la tâche ✅ dans le commit qui la livre, avec ce qui a été fait. Si une
   partie reste, elle reste 🟡 avec le reste nommé, ou le reste devient une tâche.
 - **Quand on demande où en est le projet** : répondre depuis le plan, lot par lot (faites, en
-  cours, en attente et de quoi, prochaine tâche), après avoir vérifié que les 🟡 et les ✅
+  cours, en attente et de quoi, revue groupée à faire, prochaine tâche), après avoir vérifié que les 🟡 et les ✅
   récents correspondent à l'état du dépôt.
 
 ## 5. Avant de rendre un découpage

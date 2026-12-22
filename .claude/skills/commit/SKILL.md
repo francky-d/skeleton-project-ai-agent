@@ -41,14 +41,12 @@ Si le sujet ne s'écrit pas sans « et », il faut presque toujours découper.
 ## Étape 0 — Le cycle de vérification, avant tout commit
 
 Avant de proposer **ou** de créer un commit, quel que soit son contenu, dérouler
-`.claude/rules/verification-avant-commit.md` dans l'ordre qu'elle fixe : documentation (skill
-`documentation`), suite complète avec les commandes de `AGENTS.md` (§ Commandes), revue (skill
-`revue`), corrections puis suite relancée. Jamais de commit sur du rouge, ni sur la foi d'une
-exécution antérieure.
+`.claude/rules/verification-avant-commit.md` dans l'ordre qu'elle fixe. Jamais de commit sur du
+rouge, ni sur la foi d'une exécution antérieure.
 
 Rapporter dans la proposition le résultat de la suite (réussites, échecs, ce qui n'a pas pu
-tourner), la ligne « Documentation : … » et la synthèse de la revue : le propriétaire valide le
-commit en connaissant l'état du travail.
+tourner), la ligne « Documentation : … » et la synthèse de la revue, ou « niveau Courant, groupée
+avant le push » : le propriétaire valide le commit en connaissant l'état du travail.
 
 ## Étape 1 — Lire le changement réel
 
@@ -223,7 +221,9 @@ Quand la demande est faite, exécuter les commits l'un après l'autre : indexer 
 committer, vérifier par `git status` que l'index est vide avant le groupe suivant. Message passé
 par heredoc, jamais `--no-verify`, jamais d'`--amend` sans demande, et un `git status` final.
 
-**Committer n'est pas pousser** : jamais de `git push` sans demande explicite.
+**Committer n'est pas pousser** : jamais de `git push` sans demande explicite, ni tant que
+`docs/projet/plan.md` porte une mention « revue groupée à faire ». Quand un push est demandé, faire
+d'abord cette revue (skill `revue`, § 1).
 
 ## Modèles
 
@@ -314,7 +314,7 @@ décide de pousser en deux fois ou de reformuler le message.
 
 ## Liste de contrôle
 
-- [ ] Cycle de l'étape 0 déroulé : documentation, suite verte, revue, synthèse présentée.
+- [ ] Cycle de l'étape 0 déroulé : documentation, contrôles rapides, revue ou mention « revue groupée à faire » dans le plan, suite complète verte, synthèse présentée.
 - [ ] Diff réel lu, pas deviné d'après les noms de fichiers.
 - [ ] Commits atomiques : seuls les fichiers liés ensemble.
 - [ ] Chaque groupe indexé séparément (jamais `git add -A` ni `git add .`).

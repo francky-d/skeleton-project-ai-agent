@@ -9,6 +9,12 @@ faire, sans mot technique.>
 
 <À REMPLIR : ajouter une section « Lancer en local » quand elle existe, sinon supprimer cette ligne.>
 
+## Après un clone
+
+```bash
+git config core.hooksPath scripts/git-hooks   # refuse un push non relu
+```
+
 ## Documentation
 
 - Ce que fait le produit : [`docs/fonctionnel/`](docs/fonctionnel/)

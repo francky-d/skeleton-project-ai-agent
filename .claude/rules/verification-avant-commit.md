@@ -1,4 +1,4 @@
-# Vérification et revue avant chaque commit
+# Vérification avant chaque commit, revue selon le risque
 
 Ces règles s'appliquent à chaque commit et à chaque fin de tâche, sans exception. Elles
 complètent le skill `commit`. Les commandes sont celles de `AGENTS.md` (§ Commandes) ; une ligne
@@ -10,10 +10,22 @@ suite à lancer ; le rapport le dit.
 ## Ordre
 
 1. documentation (§ 2) ;
-2. suite complète (§ 1) ;
-3. revue (§ 3) ;
-4. corrections, puis suite complète relancée ;
-5. commit (skill `commit`), sur demande du propriétaire.
+2. contrôles rapides et relecture par l'auteur (ci-dessous) ;
+3. revue indépendante (§ 3), aux niveaux Critique et Complexe ; au niveau Courant, elle est
+   groupée et se fait avant le push ;
+4. corrections ;
+5. suite complète (§ 1), **une seule fois**, sur le code tel qu'il sera commité ;
+6. commit (skill `commit`), sur demande du propriétaire.
+
+### Contrôles rapides et relecture par l'auteur
+
+Ce qu'une machine ou l'auteur peuvent voir n'attend pas le relecteur :
+
+- format, lint, types ou analyse statique, et les tests des fichiers touchés. Rien ne part en revue
+  sur du rouge. Au niveau Courant, sans revue entre les deux, ils se confondent avec la suite
+  complète ;
+- l'auteur relit son diff ligne à ligne contre `code-lisible.md`, `commentaires.md` et
+  `conception.md`, et corrige. Cette lecture allège la revue ; elle ne la remplace pas.
 
 ## 1. Suite complète, juste avant le commit
 
@@ -39,8 +51,8 @@ lancer et rapporter :
   dans chaque langue, console sans erreur, parcours complet (skill optionnel
   `verification-interface`).
 
-Ne jamais committer sur la foi d'une exécution antérieure : les fichiers bougent entre la
-dernière vérification et le commit. Un échec bloque le commit ; il est signalé tel quel, avec sa
+Ne jamais committer sur la foi d'une exécution antérieure, contrôles rapides compris : les fichiers
+bougent entre la dernière vérification et le commit. Un échec bloque le commit ; il est signalé tel quel, avec sa
 sortie. Jamais de test désactivé, supprimé ou isolé pour passer, jamais de seuil abaissé, jamais
 de contournement des hooks (`--no-verify`).
 
@@ -70,16 +82,20 @@ qui se reproduit seul en est un.
 
 ## 2. Documentation à jour
 
-Avant la suite complète, appliquer le skill `documentation` : il met à jour `docs/`, le `README.md`
+Avant les contrôles rapides, appliquer le skill `documentation` : il met à jour `docs/`, le `README.md`
 racine et `AGENTS.md` quand le changement touche une information documentée, dans le même commit.
 La revue (§ 3) relit aussi ces fichiers.
 
 ## 3. Revue indépendante
 
-Avant chaque commit, le travail est relu selon le skill `revue` : un relecteur qui n'a pas écrit
-le code, choisi selon le risque de ce que touche le diff, reçoit le diff et les règles du dépôt,
-pas les conclusions de l'auteur.
+Tout changement, sauf un lockfile modifié seul, est relu selon le skill `revue`, par un relecteur qui
+n'a pas écrit le code et qui reçoit le diff et les règles du dépôt, pas les conclusions de l'auteur.
+Le risque de ce que touche le diff fixe le relecteur et le moment : avant le commit aux niveaux Critique et Complexe, en revue
+groupée au niveau Courant. **Rien n'est poussé sans avoir été relu.**
 
-Chaque constat est corrigé, ou écarté avec une raison écrite. La synthèse (constats, suite
-donnée) est présentée au propriétaire avec le message de commit, avant son accord. Après
-correction, la suite complète (§ 1) est relancée.
+Le skill dit quels constats retiennent le commit et lesquels demandent une seconde passe. La
+synthèse est présentée au propriétaire avec le message de commit, avant son accord.
+
+Si la suite complète (§ 1) impose ensuite une correction du code, elle suit la même règle qu'un
+constat bloquant : le test qui échouait et qui passe en est la preuve ; sans test, une seconde
+passe la relit.
