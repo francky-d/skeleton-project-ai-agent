@@ -305,6 +305,13 @@ des `.md`, ajouter `[skip ci]` à la fin du sujet :
 `docs: mettre à jour le README [skip ci]`. Un seul fichier d'un autre type, et la mention
 disparaît.
 
+La mention peut valoir pour **tout le push**, pas pour le seul commit qui la porte : le code
+poussé avec lui ne serait pas vérifié. Ne la mettre que si aucun commit en attente de push ne
+touche autre chose que des `.md`. Sur GitHub, un contrôle obligatoire ainsi sauté reste « en
+attente » et bloque la fusion de la pull request. Avant un push, vérifier à nouveau : du code commité
+après coup peut partir avec un commit qui porte la mention. Le dire alors au propriétaire, qui
+décide de pousser en deux fois ou de reformuler le message.
+
 ## Liste de contrôle
 
 - [ ] Cycle de l'étape 0 déroulé : documentation, suite verte, revue, synthèse présentée.
@@ -319,4 +326,4 @@ disparaît.
 - [ ] Aucun changement inventé, aucune portée cachée.
 - [ ] Ni `git commit` ni `git push` lancés sans demande explicite.
 - [ ] Aucune attribution à une IA (`Co-Authored-By` d'un modèle, pied de page).
-- [ ] `[skip ci]` si tous les fichiers sont des `.md` et que `AGENTS.md` le prévoit.
+- [ ] `[skip ci]` si `AGENTS.md` le prévoit et que tout le push, pas seulement ce commit, ne contient que des `.md`.

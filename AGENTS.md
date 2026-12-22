@@ -79,7 +79,7 @@ Fichiers générés, jamais modifiés à la main : <À REMPLIR : chemin et comma
 ou supprimer la ligne>.
 
 `[skip ci]` sur un commit de documentation seule : <À REMPLIR : oui ou non. Non si la plateforme
-d'intégration ne le reconnaît pas, ou si elle valide ou déploie la documentation.>
+d'intégration ne le reconnaît pas, ou si elle valide ou déploie la documentation.> Ne vaut que si tout le push est de la documentation (skill `commit`).
 
 # Architecture (détail : `docs/technique/architecture.md`)
 
