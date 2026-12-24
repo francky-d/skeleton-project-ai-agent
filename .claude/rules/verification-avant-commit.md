@@ -90,7 +90,7 @@ La revue (§ 3) relit aussi ces fichiers.
 
 Tout changement, sauf un lockfile modifié seul, est relu selon le skill `revue`, par un relecteur qui
 n'a pas écrit le code et qui reçoit le diff et les règles du dépôt, pas les conclusions de l'auteur.
-Le risque de ce que touche le diff fixe le relecteur et le moment : avant le commit aux niveaux Critique et Complexe, en revue
+Le risque de ce que touche le diff fixe l'effort de relecture et le moment : avant le commit aux niveaux Critique et Complexe, en revue
 groupée au niveau Courant. **Rien n'est poussé sans avoir été relu.**
 
 Le skill dit quels constats retiennent le commit et lesquels demandent une seconde passe. La

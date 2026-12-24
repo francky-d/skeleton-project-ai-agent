@@ -10,7 +10,7 @@ pas ce qui est écrit. La revue porte sur le **diff**, après la mise à jour de
 contrôles rapides (`.claude/rules/verification-avant-commit.md`). Pour une revue de tout le code
 suivie dans le temps : skill `revue-complete`, s'il est activé.
 
-## 1. Choisir le relecteur et le moment selon le risque du diff
+## 1. Choisir l'effort de relecture et le moment selon le risque du diff
 
 Tout changement est relu avant d'être poussé, sauf un lockfile modifié seul. Pas d'exception pour un
 correctif « évident » ou urgent : l'urgence ne baisse pas le niveau, seul ce que touche le diff le fixe. Un
@@ -27,24 +27,27 @@ type de fichier : code, configuration, CI et scripts se classent de la même fa�
 | Niveau | Quand | Relecteur | Avec Claude Code |
 | --- | --- | --- | --- |
 | Critique | chaque tâche, avant son commit | le modèle le plus performant, raisonnement très élevé | sous-agent `model: "fable"`, `effort: "xhigh"` |
-| Complexe | chaque tâche, avant son commit | un modèle performant, raisonnement élevé | sous-agent `model: "opus"`, `effort: "high"` |
-| Courant | revue groupée, avant le push | un modèle rapide | sous-agent `model: "sonnet"` |
+| Complexe | chaque tâche, avant son commit | le même, raisonnement élevé | sous-agent `model: "fable"`, `effort: "high"` |
+| Courant | revue groupée, avant le push | le même, raisonnement par défaut | sous-agent `model: "fable"` |
 
 Le raisonnement maximal (`effort: "max"`) allonge beaucoup la revue : seulement quand le
 propriétaire le demande.
 
-Ce tableau est la seule place où un niveau rencontre un modèle. Jamais de numéro de version de
+Le relecteur est le modèle le plus performant à tous les niveaux ; le niveau règle son effort et le
+moment. Ce tableau est la seule place où un niveau rencontre un modèle. Jamais de numéro de version de
 modèle, ni dans ce skill ni dans un appel : un alias de famille suit les sorties, un numéro périme.
 
 **Lockfile** : modifié seul, il n'a pas de relecteur ; avec du code, ces vérifications s'ajoutent à
 la revue. Installation propre depuis le lockfile, build, audit des dépendances
 (<À REMPLIR : commandes de l'écosystème>), et chaque paquet ajouté ou changé doit être attendu.
 
-- **Relecteur indisponible ou limite atteinte** : prendre le niveau au-dessus. Vers le bas, un seul
-  repli est admis, de Critique à Complexe, et il s'annonce au propriétaire. Sinon, attendre.
+- **Relecteur indisponible ou limite atteinte** : attendre. Si l'attente bloque le travail, un seul
+  repli, annoncé au propriétaire : le modèle performant suivant (avec Claude Code, `model: "opus"`), au
+  même effort.
 - **Un sous-agent neuf** quand l'outil le permet. À défaut, une session neuve qui ne reçoit que la
-  matière du § 2. L'auteur ne relit son propre diff, dans la même session, qu'au niveau Courant :
-  de bout en bout, sans s'appuyer sur ce qu'il se souvient avoir fait.
+  matière du § 2. En dernier recours, sans l'un ni l'autre et au niveau Courant seulement, l'auteur
+  relit son propre diff de bout en bout, sans s'appuyer sur ce qu'il se souvient avoir fait, et
+  l'annonce au propriétaire.
 - Annoncer au propriétaire le niveau retenu avant de lancer la revue.
 
 ### Revue groupée du niveau Courant
@@ -146,7 +149,7 @@ disparaît en silence.
   que de nouveaux défauts apparaissent. Une seule, limitée au diff des corrections, par **le même
   relecteur** : il a déjà le contexte (dans
   Claude Code, lui écrire par `SendMessage` plutôt que d'en lancer un neuf). Si la correction fait
-  monter le niveau du diff, c'est le relecteur du nouveau niveau.
+  monter le niveau du diff, un relecteur neuf la relit, à l'effort du nouveau niveau.
 - **Pas de troisième passe, pas de débat** : un bloquant qui reste, ou un désaccord entre l'auteur et
   le relecteur, se présente au propriétaire, qui tranche.
 - La suite complète tourne une fois, après la dernière correction.
